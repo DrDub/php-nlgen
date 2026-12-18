@@ -108,6 +108,15 @@ class AvailabilityTest extends TestCase
         $this->assertEquals($out, "All week is free all day.");
     }
     
+    public function testDefaultAvailabilityArguments() : void
+    {
+        $gen = new AvailabilityGenerator();
+        $this->assertSame(
+            $gen->generateAvailability([], $this->ranges, AvailabilityGenerator::BASE, null),
+            $gen->generateAvailability([], $this->ranges)
+        );
+    }
+
     /**
      * @test
      */
